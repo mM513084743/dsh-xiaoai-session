@@ -1,0 +1,12 @@
+node_modules/
+*.tgz
+*.log
+.env*
+.dsh-xiaoai*
+login*.png
+speaker.json
+session.json
+endpoint.json
+listener.json
+*.sock
+.DS_Store

@@ -1,0 +1,55 @@
+{
+  "name": "dsh-xiaoai-session",
+  "version": "0.1.0",
+  "description": "Connect a stock XiaoAI speaker to a dedicated DeepSeek Harness session and skip extra replies when XiaoAI has answered.",
+  "license": "MIT",
+  "author": "mM513084743",
+  "icon": "./icon.png",
+  "type": "module",
+  "main": "./bridge.mjs",
+  "exports": {
+    ".": "./bridge.mjs",
+    "./package.json": "./package.json",
+    "./cordis.patch.yml": "./cordis.patch.yml"
+  },
+  "bin": {
+    "dsh-xiaoai": "./cli.mjs"
+  },
+  "engines": {
+    "node": ">=24.0.0",
+    "dsh": ">=0.3.0-rc.5 <0.5.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "files": [
+    "bridge.mjs",
+    "session.mjs",
+    "local.mjs",
+    "policy.mjs",
+    "xiaomi.mjs",
+    "speaker.mjs",
+    "icon.png",
+    "cli.mjs",
+    "cordis.patch.yml",
+    "README.md",
+    "LICENSE"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mM513084743/dsh-xiaoai-session.git"
+  },
+  "homepage": "https://github.com/mM513084743/dsh-xiaoai-session#readme",
+  "keywords": [
+    "dsh-plugin",
+    "deepseek-harness",
+    "xiaoai",
+    "voice",
+    "tts"
+  ],
+  "scripts": {
+    "test": "node --test test.mjs host.test.mjs"
+  }
+}
