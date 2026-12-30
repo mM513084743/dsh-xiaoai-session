@@ -16,11 +16,23 @@
 
 ## 安装
 
-需要 Node.js 24+、可安装插件的 DSH Web 配置、Git 和 pnpm。只做文字测试无需小米账号。音箱模式目前要求账号下恰好有一台在线 LX06，不支持多台同型号设备。命令行和 DSH 需用同一个操作系统账号运行在同一台机器上。
+需要 Node.js 24+、pnpm 和支持插件的 DSH Web。请在 DSH 所在的机器上，用运行 DSH 的系统账号执行命令。以下三种安装方式任选一种。
+
+### 从 npm 安装（推荐）
+
+运行以下命令，将 [dsh-xiaoai-session](https://www.npmjs.com/package/dsh-xiaoai-session) 的 `0.1.0` 版装入 DSH 的 `web` 配置。
+
+```sh
+dsh plugin --profile web add dsh-xiaoai-session@0.1.0
+```
+
+如果使用其他配置名，请将命令和后续路径中的 `web` 换成对应名称。安装后直接跳到[选择模型](#选择模型)。
+
+<details>
+<summary>通过 DSH 自定义索引安装（需要 Git）</summary>
 
 1. 在 DSH 的「插件 → 实验性插件」里启用「自定义插件索引」，打开「发现 → 添加索引源」，填入下面的地址。
-2. 找到“小爱音箱 · 语音问答”，核对来源是本仓库且版本指向具体提交，再确认安装。如果 DSH 提示重启，请重启对应的 Web 配置。
-3. 打开新建的 **小爱音箱 · 语音问答** 会话，在下方选择已登录的提供商和模型。首次安装不会自行使用全局默认模型。看不到会话时请先刷新列表。
+2. 找到“小爱音箱 · 语音问答”，核对来源是本仓库且版本指向具体提交，再确认安装。
 
 ```text
 https://raw.githubusercontent.com/mM513084743/dsh-xiaoai-session/main/index.json
@@ -28,8 +40,10 @@ https://raw.githubusercontent.com/mM513084743/dsh-xiaoai-session/main/index.json
 
 这是本项目维护的单插件索引。DSH 的[插件索引文档](https://deepseek-harness.github.io/deepseek-harness/guide/plugin-market)介绍了版本、来源和信任范围。
 
+</details>
+
 <details>
-<summary>没有「发现」入口时从源码安装</summary>
+<summary>从源码打包安装（需要 Git 和 npm）</summary>
 
 在本仓库根目录审阅代码，打包后用 DSH 安装。以下命令用于 0.1.0 版。
 
@@ -47,13 +61,17 @@ $package = (Resolve-Path -LiteralPath ./dsh-xiaoai-session-0.1.0.tgz).Path
 dsh plugin --profile web add "file:$package"
 ```
 
-重启 DSH Web 并选择会话模型。插件没有运行时 npm 依赖、构建步骤或安装脚本。
+插件没有运行时 npm 依赖、构建步骤或安装脚本。
 
 </details>
 
+### 选择模型
+
+安装后重启对应的 DSH Web 配置，刷新会话列表。打开 **小爱音箱 · 语音问答**，在会话底部选择已登录的提供商和模型。首次安装不会自行使用全局默认模型。
+
 ### 先做一次文字测试
 
-以下命令在已安装的插件目录中运行。默认配置名是 `web`。若自定义了 `DSH_HOME` 或配置名，请替换相应路径。也可以在同版本的源码目录里运行命令行。
+文字测试无需小米账号。以下命令在已安装的插件目录中运行。默认配置名是 `web`。若自定义了 `DSH_HOME` 或配置名，请替换相应路径。也可以在同版本的源码目录里运行命令行。
 
 **Linux / macOS**
 
@@ -78,7 +96,7 @@ node cli.mjs ask
 
 ## 连接音箱
 
-仅在拥有或获准使用的设备与账号上操作。开启监听前，请让能被音箱听到的人了解下方的数据流向。若另一套桥接服务也在监听同一台音箱，请先停掉其中一套。
+音箱模式目前要求账号下恰好有一台在线 LX06，不支持多台同型号设备。仅在拥有或获准使用的设备与账号上操作。开启监听前，请让能被音箱听到的人了解下方的数据流向。若另一套桥接服务也在监听同一台音箱，请先停掉其中一套。
 
 在上一步的目录中执行以下命令。
 
@@ -138,9 +156,21 @@ DSH_TEST_ROOT="$sdk" npm test
 
 ## English
 
-**XiaoAI Session** connects one stock Xiaomi XiaoAI Pro (LX06) to a dedicated DeepSeek Harness Web session. Select a provider in that session, then run `node cli.mjs status` and `node cli.mjs ask` in the installed package directory. The text test calls the selected provider and may incur charges. Each request uses the current question only. Successful exchanges appear in DSH history.
+**XiaoAI Session** connects one stock Xiaomi XiaoAI Pro (LX06) to a dedicated DeepSeek Harness Web session.
 
-Use the [project index](https://raw.githubusercontent.com/mM513084743/dsh-xiaoai-session/main/index.json) in DSH Discover or build the local tarball with `npm pack --ignore-scripts`. Run the CLI as the same OS user as DSH. Pair with `node cli.mjs login`, test with `node cli.mjs listen --dry-run`, then run `node cli.mjs listen` and say “问管家，月亮为什么有圆缺？” after waking the speaker. Mandarin is the supported voice language. No firmware change is required.
+### Install from npm
+
+With Node.js 24+ and pnpm installed, run this command on the DSH host as the same OS user that runs DSH. It installs [dsh-xiaoai-session](https://www.npmjs.com/package/dsh-xiaoai-session) into the `web` profile. Replace `web` if you use a different profile.
+
+```sh
+dsh plugin --profile web add dsh-xiaoai-session@0.1.0
+```
+
+Alternatively, use the [project index](https://raw.githubusercontent.com/mM513084743/dsh-xiaoai-session/main/index.json) in DSH Discover or build a local tarball with `npm pack --ignore-scripts`. Choose one installation method.
+
+Restart DSH Web, refresh the session list and select a provider and model in **小爱音箱 · 语音问答**. In the [installed plugin directory](#先做一次文字测试), run `node cli.mjs status` and then `node cli.mjs ask`. The text test calls the selected provider and may incur charges. Each request uses the current question only. Successful exchanges appear in DSH history.
+
+Pair with `node cli.mjs login`, test with `node cli.mjs listen --dry-run`, then run `node cli.mjs listen` and say “问管家，月亮为什么有圆缺？” after waking the speaker. Mandarin is the supported voice language. No firmware change is required.
 
 The optional `--supplement` mode checks native answers before sending some unprefixed questions and again before speech. It cannot prevent all duplicates. Listening polls Xiaomi for the latest transcript, including unrelated instructions. Local filters are imperfect. Xiaomi receives the text for speech synthesis. Keep the unencrypted state directory `~/.dsh-xiaoai` private. Stop with Ctrl+C and use `node cli.mjs logout` to remove the local speaker login.
 
