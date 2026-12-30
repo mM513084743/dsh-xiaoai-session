@@ -1,0 +1,66 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "小爱语音问答",
+    "en": "XiaoAI Session"
+  },
+  "description": {
+    "zh": "原厂小爱音箱 Pro 的独立会话插件，由项目作者维护。",
+    "en": "The project index for XiaoAI Pro voice Q&A in DeepSeek Harness."
+  },
+  "metadata": {
+    "categories": {
+      "voice": {
+        "title": {
+          "zh": "语音",
+          "en": "Voice"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-xiaoai-session",
+      "title": {
+        "zh": "小爱音箱 · 语音问答",
+        "en": "XiaoAI Speaker · Voice Q&A"
+      },
+      "description": {
+        "zh": "让原厂 LX06 用专用 DSH 会话答疑，在会话内选模型。可让小爱先答，缺答时再补充。需另行扫码并运行配套命令行。",
+        "en": "Connect a stock LX06 to its own DSH session, select a model there and optionally skip extra replies. Requires QR pairing and the included CLI."
+      },
+      "author": "mM513084743",
+      "icon": "icon.png",
+      "repository": {
+        "url": "https://github.com/mM513084743/dsh-xiaoai-session"
+      },
+      "homepage": "https://github.com/mM513084743/dsh-xiaoai-session#readme",
+      "keywords": [
+        "小爱",
+        "小爱音箱",
+        "XiaoAI",
+        "LX06",
+        "voice",
+        "WorkBuddy",
+        "问管家"
+      ],
+      "metadata": {
+        "category": "voice"
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798631162,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/mM513084743/dsh-xiaoai-session",
+            "commit": "84a8e962575d2574099eac0d98de9213c233e315"
+          },
+          "engines": {
+            "dsh": ">=0.3.0-rc.5 <0.5.0"
+          }
+        }
+      ]
+    }
+  ]
+}
